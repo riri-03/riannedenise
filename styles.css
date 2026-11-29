@@ -1,0 +1,724 @@
+/* Fonts (dapat laging nasa pinaka-taas ang @import, kung hindi hindi ito gagana) */
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap");
+
+/* =========================================================
+   COLOR PALETTE & VARIABLES
+   ========================================================= */
+:root {
+  /* Primary */
+  --clr-primary1: #530b0a;
+  --clr-primary2: #780000;
+  --clr-primary3: #f3d4ab;
+
+  /* Secondary */
+  --clr-secondary1: #9d4c3d;
+  --clr-secondary2: #f0d5b2;
+  --clr-secondary3: #fbf2e1;
+
+  /* Neutral */
+  --clr-dark: #270707;
+  --clr-gray: #4a3a3a;
+  --clr-light: #ffffff;
+  --clr-muted: #d6c0d6;
+  --clr-cream: #fbf3ea;
+  --clr-blush: #f3dcd6;
+
+  /* Fonts */
+  --font-poppins: "Poppins", Arial, sans-serif;
+  --font-garamond: "EB Garamond", Garamond, Georgia, serif;
+
+  /* Misc */
+  --shadow-card: 0 6px 20px rgba(94, 20, 32, 0.12);
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 62.5%; /* 1rem = 10px */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-poppins);
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: var(--clr-dark);
+  background: var(--clr-cream);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+.container,
+.hobbies__container {
+  width: 100%;
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 0 5rem;
+}
+
+.section {
+  padding: 5.6rem 0;
+}
+
+.section.alt {
+  background: var(--clr-blush);
+}
+
+.section h2 {
+  font-family: var(--font-garamond);
+  font-size: 4rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--clr-primary1);
+  margin-bottom: 1rem;
+}
+
+.lead {
+  max-width: 75rem;
+  margin-bottom: 3rem;
+  font-size: 1.7rem;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   HEADER / NAVBAR
+   ========================================================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 1.4rem 0;
+  background: var(--clr-primary1);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.logo {
+  font-family: var(--font-garamond);
+  font-size: 4rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--clr-secondary3);
+}
+
+.nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 3rem;
+}
+
+.nav__item a {
+  display: inline-block;
+  padding-bottom: 0.4rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--clr-secondary3);
+  border-bottom: 3px solid transparent;
+  transition: 0.3s ease;
+}
+
+.nav__item a:hover,
+.nav__item--active a {
+  border-bottom-color: var(--clr-secondary2);
+  text-shadow: 0 0 20px var(--clr-secondary2);
+}
+
+/* Walang JS pa para sa burger menu, kaya nakatago muna */
+.navbar__burger-button {
+  display: none;
+}
+
+/* =========================================================
+   BUTTON
+   ========================================================= */
+.btn {
+  display: inline-block;
+  margin-top: 2.2rem;
+  padding: 1.4rem 3.8rem;
+  font: 700 1.4rem var(--font-poppins);
+  text-transform: uppercase;
+  color: var(--clr-light);
+  background: var(--clr-dark);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--clr-secondary1);
+}
+
+/* =========================================================
+   PAGE BANNER (gallery, dreams, contact, favorites)
+   ========================================================= */
+.page-banner,
+.favorites {
+  padding: 6.4rem 0 5.6rem;
+  color: var(--clr-secondary3);
+  background: linear-gradient(160deg, var(--clr-dark), var(--clr-primary1));
+}
+
+.page-banner h1,
+.favorites h1 {
+  font-family: var(--font-garamond);
+  font-size: clamp(3.6rem, 6vw, 6rem);
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 1.4rem;
+}
+
+.page-banner p,
+.favorites p {
+  max-width: 60ch;
+  font-size: 1.7rem;
+  color: var(--clr-primary3);
+}
+
+/* =========================================================
+   HOME
+   ========================================================= */
+.bannerko {
+  padding: 8rem 0;
+  background: var(--clr-secondary3);
+}
+
+.bannerko__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 5rem;
+}
+
+.bannerko__title h3 {
+  font-family: var(--font-garamond);
+  font-size: 4.4rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--clr-primary2);
+}
+
+.bannerko__title h4 {
+  margin-top: 1rem;
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.bannerko__title h1 {
+  margin: 2rem 0 1rem;
+  font-size: 3.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--clr-primary1);
+}
+
+.bannerko__title p {
+  margin-bottom: 1.4rem;
+  font-style: italic;
+  text-align: justify;
+}
+
+.bannerko__image img {
+  width: 100%;
+  height: 55rem;
+  object-fit: cover;
+  border-radius: 5rem 5rem 0 0;
+}
+
+/* =========================================================
+   ABOUT ME
+   ========================================================= */
+.aboutme {
+  padding: 8rem 0;
+  background: var(--clr-dark);
+}
+
+.aboutme__content {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: start;
+  gap: 5rem;
+}
+
+.about__image img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 2rem;
+}
+
+.aboutme__title h1 {
+  margin-bottom: 2.4rem;
+  font-family: var(--font-garamond);
+  font-size: clamp(4.8rem, 8vw, 8rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--clr-secondary3);
+}
+
+.aboutme__title p {
+  font-size: 1.7rem;
+  text-align: justify;
+  color: var(--clr-secondary3);
+}
+
+/* =========================================================
+   EDUCATIONAL BACKGROUND
+   ========================================================= */
+.educ {
+  padding: 8rem 0;
+  background: var(--clr-secondary3);
+}
+
+.educ__content {
+  display: grid;
+  gap: 3rem;
+}
+
+.educ__title h1 {
+  font-family: var(--font-garamond);
+  font-size: clamp(4rem, 7vw, 7rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--clr-primary1);
+}
+
+.educ__image {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.educ__image img {
+  width: 100%;
+  height: 35rem;
+  object-fit: cover;
+  border-radius: 3rem;
+}
+
+.educ__text p {
+  max-width: 90rem;
+  margin: 0 auto;
+  font-size: 1.6rem;
+  font-weight: 500;
+  font-style: italic;
+  text-align: justify;
+  color: var(--clr-primary1);
+}
+
+/* =========================================================
+   CARDS (hobbies, favorites, dreams)
+   ========================================================= */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.6rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--clr-light);
+  border-radius: 2.4rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 28px rgba(94, 20, 32, 0.25);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--clr-blush);
+  transition: transform 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.08);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--clr-blush);
+}
+
+.card-body {
+  padding: 2rem 2.2rem 2.4rem;
+}
+
+.card-body h3 {
+  margin-bottom: 0.8rem;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--clr-primary2);
+}
+
+.card-body p {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: var(--clr-gray);
+}
+
+/* =========================================================
+   FAVORITES / BUCKET LIST
+   ========================================================= */
+.fav-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.fav-list li {
+  padding: 0.8rem 1.4rem;
+  font-size: 1.5rem;
+  background: var(--clr-secondary3);
+  border-left: 4px solid var(--clr-primary2);
+  border-radius: 0 1.2rem 1.2rem 0;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8rem;
+  margin-top: 0.8rem;
+}
+
+.swatch {
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.swatch span {
+  display: block;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 0.8rem;
+  border: 3px solid var(--clr-light);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================================
+   GALLERY
+   ========================================================= */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2.6rem;
+}
+
+.gallery-grid figure {
+  overflow: hidden;
+  background: var(--clr-light);
+  border-radius: 2rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-grid figure:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 28px rgba(94, 20, 32, 0.25);
+}
+
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--clr-blush);
+  transition: transform 0.4s ease;
+}
+
+.gallery-grid figure:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-grid figcaption {
+  padding: 1.4rem 1.8rem 1.8rem;
+  font-size: 1.4rem;
+}
+
+.gallery-grid figcaption strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--clr-primary1);
+}
+
+.friends-section { text-align: center; }
+
+.friends-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.friend-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.friend-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 28px rgba(94, 20, 32, 0.25);
+}
+
+.friend-card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;   /* landscape */
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.friend-card:hover img {
+  transform: scale(1.08);
+}
+
+.friend-card__body { padding: 1rem; }
+.friend-card__body p { margin: 0.4rem 0 0; }
+
+/* tablet: 2 per row, phone: 1 per row */
+@media (max-width: 900px) {
+  .friends-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .friends-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: start;
+  gap: 4rem;
+}
+
+.contact-info {
+  padding: 3.2rem;
+  color: var(--clr-light);
+  background: var(--clr-dark);
+  border-radius: 2.4rem;
+}
+
+.contact-info h2 {
+  color: var(--clr-light);
+}
+
+.contact-info ul {
+  display: grid;
+  gap: 1.4rem;
+  margin-top: 1.8rem;
+}
+
+.contact-info strong {
+  display: block;
+  font-size: 1.3rem;
+  color: var(--clr-blush);
+}
+
+.contact-info a {
+  color: var(--clr-light);
+  text-decoration: underline;
+}
+
+.contact-form {
+  padding: 3.2rem;
+  background: var(--clr-light);
+  border-radius: 2.4rem;
+  box-shadow: var(--shadow-card);
+}
+
+.contact-form label {
+  display: block;
+  margin: 1.6rem 0 0.6rem;
+  font-weight: 600;
+  color: var(--clr-primary1);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 1.2rem 1.4rem;
+  font: inherit;
+  font-size: 1.5rem;
+  border: 2px solid var(--clr-blush);
+  border-radius: 1.2rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--clr-primary2);
+}
+
+.contact-form textarea {
+  min-height: 15rem;
+  resize: vertical;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer {
+  padding: 4rem 0;
+  font-size: 1.4rem;
+  color: var(--clr-secondary3);
+  background: var(--clr-dark);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.footer__contact {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.footer__social-media-list ul {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.footer__social-media-list i,
+.footer__office-address p {
+  color: var(--clr-muted);
+  transition: 0.3s ease;
+}
+
+.footer__social-media-list a:hover i {
+  color: var(--clr-primary3);
+}
+
+/* simpleng footer ng contact page */
+footer .container > p {
+  text-align: center;
+}
+
+footer .container > p a {
+  margin: 0 0.8rem;
+  color: var(--clr-light);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+  .logo {
+    font-size: 3.4rem;
+  }
+
+  .nav__list {
+    gap: 0.6rem 2rem;
+  }
+
+  .bannerko__content,
+  .aboutme__content {
+    grid-template-columns: 1fr;
+  }
+
+  .bannerko__image img {
+    height: 40rem;
+  }
+
+  .about__image {
+    max-width: 36rem;
+  }
+
+  .educ__image {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .container,
+  .hobbies__container {
+    padding: 0 2rem;
+  }
+
+  .navbar {
+    flex-direction: column;
+  }
+
+  .nav__list {
+    justify-content: center;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .footer,
+  .footer__contact {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .educ__image {
+    grid-template-columns: 1fr;
+  }
+
+  .bannerko__title h1 {
+    font-size: 3rem;
+  }
+}
